@@ -28,28 +28,9 @@ Sistema de Cadastro de Clientes desenvolvido em .NET MAUI, implementando operaç
 ## Screenshots
 
 ![Tela Principal](./screenshot.png)
-(Adicione um screenshot da aplicação aqui)
 
-## Como Executar
-
-1. Clone o repositório
-2. Abra a solução no Visual Studio 2022
-3. Compile e execute o projeto para Windows (o foco deste projeto é a plataforma Windows)
-
-## Requisitos Implementados
-
-- [x] Padrão MVVM
-- [x] CRUD completo (Create, Read, Update, Delete)
-- [x] Interface de usuário responsiva
-- [x] Injeção de dependência
-- [x] Persistência de dados com SQLite
-- [x] Validação de dados
-- [x] Janela principal dimensionada
 
 ## Autor
 
-[Seu Nome]
+Nelson Junior
 
-## Licença
-
-Este projeto está sob a licença [MIT](LICENSE).

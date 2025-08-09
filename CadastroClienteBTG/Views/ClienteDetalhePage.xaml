@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodel="clr-namespace:CadastroClienteBTG.ViewModels"
+             x:Class="CadastroClienteBTG.Views.ClienteDetalhePage"
+             Title="{Binding Title}">
+
+    <ContentPage.Resources>
+        <Style TargetType="Label">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="Margin" Value="0,5,0,0" />
+        </Style>
+        <Style TargetType="Entry">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="Margin" Value="0,0,0,10" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid Padding="20" RowDefinitions="Auto,*,Auto">
+        <VerticalStackLayout Grid.Row="0">
+            <Label Text="Nome" />
+            <Entry Text="{Binding Name}" Placeholder="Informe o nome" />
+            
+            <Label Text="Sobrenome" />
+            <Entry Text="{Binding Lastname}" Placeholder="Informe o sobrenome" />
+            
+            <Label Text="Idade" />
+            <Entry Text="{Binding AgeText}" Placeholder="Informe a idade" Keyboard="Numeric" />
+            
+            <Label Text="Endereço" />
+            <Entry Text="{Binding Address}" Placeholder="Informe o endereço" />
+            
+            <Label Text="{Binding ErrorMessage}" TextColor="Red" IsVisible="{Binding ErrorMessage, Converter={StaticResource StringToBoolConverter}}" />
+        </VerticalStackLayout>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="20">
+            <Button Text="Cancelar" 
+                    Command="{Binding CancelCommand}" 
+                    BackgroundColor="{AppThemeBinding Light=#777777, Dark=#333333}"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    Margin="0,20,0,0" />
+            
+            <Button Grid.Column="1"
+                    Text="Salvar" 
+                    Command="{Binding SaveCommand}" 
+                    BackgroundColor="{AppThemeBinding Light=#512BD4, Dark=#7e57ff}"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    Margin="0,20,0,0" />
+        </Grid>
+    </Grid>
+</ContentPage>

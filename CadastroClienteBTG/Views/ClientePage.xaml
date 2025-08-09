@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CadastroClienteBTG.Views.ClientePage"
+             Title="Cadastro de Clientes">
+
+
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="10">
+        <Label Text="Clientes" 
+               FontSize="24" 
+               FontAttributes="Bold" 
+               TextColor="{AppThemeBinding Light=#512BD4, Dark=#7e57ff}" 
+               HorizontalOptions="Center" 
+               Margin="0,10,0,10" />
+
+        <VerticalStackLayout Grid.Row="1">
+            <CollectionView ItemsSource="{Binding Clientes}" SelectionMode="Single">
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center">
+                        <Image Source="cadcliente.png" HeightRequest="100" WidthRequest="100" />
+                        <Label Text="Nenhum cliente cadastrado" Margin="0,50,0,0"
+                               TextColor="{AppThemeBinding Light=#333333, Dark=White}" 
+                               FontSize="18" 
+                               HorizontalOptions="Center" />
+                        <Label Text="Clique no botão + para adicionar" 
+                               TextColor="{AppThemeBinding Light=#666666, Dark=#b0b0b0}" 
+                               FontSize="14" 
+                               HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="10">
+                            <Border Padding="10" 
+                                       BackgroundColor="{AppThemeBinding Light=White, Dark=#2d2d2d}" >
+                                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+                                    <Label Text="{Binding FullName}" 
+                                               TextColor="{AppThemeBinding Light=#333333, Dark=White}" 
+                                               FontAttributes="Bold" 
+                                               Grid.ColumnSpan="2" />
+                                    <Label Text="{Binding Age, StringFormat='Idade: {0} anos'}" 
+                                               TextColor="{AppThemeBinding Light=#333333, Dark=#d0d0d0}" 
+                                               Grid.Row="1" 
+                                               Margin="0,5,0,0" />
+                                    <Label Text="{Binding Address}" 
+                                               TextColor="{AppThemeBinding Light=#333333, Dark=#d0d0d0}" 
+                                               Grid.Row="2" 
+                                               Margin="0,5,0,0" 
+                                               LineBreakMode="TailTruncation" />
+                                    <Button Grid.Column="1" 
+                                                Grid.Row="1" 
+                                                x:Name="BtnEditar"
+                                                Text="Editar" 
+                                                TextColor="White"
+                                                BackgroundColor="{AppThemeBinding Light=#512BD4, Dark=#7e57ff}"
+                                                Clicked="BtnEditar_Clicked"
+                                                CommandParameter="{Binding .}"
+                                                Margin="0,0,0,5"
+                                                HeightRequest="35"
+                                                WidthRequest="80"
+                                                HorizontalOptions="End" />
+                                    <Button Grid.Column="1" 
+                                            Grid.Row="2" 
+                                            x:Name="BtnExcluir"
+                                            Text="Excluir" 
+                                            TextColor="White"
+                                            BackgroundColor="{AppThemeBinding Light=#d32f2f, Dark=#ff6659}"
+                                            Clicked="BtnExcluir_Clicked"
+                                            CommandParameter="{Binding .}"
+                                            Margin="0,5,0,0"
+                                            HeightRequest="35"
+                                            WidthRequest="80"
+                                            HorizontalOptions="End" />
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+
+        <Button Grid.Row="2"
+                x:Name="BtnAdicionar"
+                Text="+" 
+                FontSize="24"
+                BackgroundColor="{AppThemeBinding Light=#512BD4, Dark=#7e57ff}"
+                TextColor="White"
+                Clicked="BtnAdicionar_Clicked"
+                WidthRequest="60"
+                HeightRequest="60"
+                CornerRadius="30"
+                HorizontalOptions="End"
+                VerticalOptions="End"
+                Margin="0,0,20,20" />
+    </Grid>
+
+</ContentPage>
